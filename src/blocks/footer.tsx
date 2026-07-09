@@ -37,14 +37,10 @@ export function Footer() {
       ],
     },
     {
-      title: m['landing.footer.resources'](),
+      title: m['landing.footer.product'](),
       links: [
-        { label: m['landing.footer.blog'](), href: '/blog' },
-        {
-          label: m['landing.footer.github'](),
-          href: 'https://github.com',
-          external: true,
-        },
+        { label: m['landing.nav.features'](), href: '/#features' },
+        { label: m['landing.nav.pricing'](), href: '/pricing' },
       ],
     },
     {

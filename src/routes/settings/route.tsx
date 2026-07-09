@@ -3,6 +3,7 @@ import {
   Coins,
   CreditCard,
   Home,
+  Images,
   Key,
   LayoutDashboard,
   LifeBuoy,
@@ -26,6 +27,12 @@ function SettingsLayout() {
       href: '/settings',
       label: m['settings.nav.overview'](),
       icon: LayoutDashboard,
+      group,
+    },
+    {
+      href: '/settings/images',
+      label: m['settings.nav.images'](),
+      icon: Images,
       group,
     },
     {

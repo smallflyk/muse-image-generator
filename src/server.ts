@@ -27,6 +27,14 @@ function ensureCloudflareEnv(): Promise<void> {
 // getLocale() resolves per-request (AsyncLocalStorage) during SSR.
 export default {
   async fetch(req: Request): Promise<Response> {
+    // Canonical host: redirect www.* to the apex so there's one indexable
+    // origin (matches VITE_APP_URL / the canonical <link> tags in __root.tsx).
+    const url = new URL(req.url);
+    if (url.hostname.startsWith('www.')) {
+      url.hostname = url.hostname.slice(4);
+      return Response.redirect(url.toString(), 301);
+    }
+
     await ensureCloudflareEnv();
     return paraglideMiddleware(req, () => handler.fetch(req));
   },

@@ -502,10 +502,20 @@ export const aiTask = table(
     costCredits: integer('cost_credits').notNull().default(0),
     scene: text('scene').notNull().default(''),
     creditId: text('credit_id'),
+    // Opt-in only — a generation is never shown in the public showcase
+    // unless the user explicitly shared it. Defaults to private.
+    isPublic: integer('is_public', { mode: 'boolean' })
+      .notNull()
+      .default(false),
   },
   (table) => [
     index('idx_ai_task_user_media_type').on(table.userId, table.mediaType),
     index('idx_ai_task_media_type_status').on(table.mediaType, table.status),
+    index('idx_ai_task_public_showcase').on(
+      table.mediaType,
+      table.status,
+      table.isPublic
+    ),
   ]
 );
 

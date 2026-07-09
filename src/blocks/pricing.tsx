@@ -2,18 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { useMutation } from '@tanstack/react-query';
-import {
-  Check,
-  Folder,
-  Folders,
-  Headphones,
-  Infinity as InfinityIcon,
-  Mail,
-  Puzzle,
-  Sparkles,
-  Terminal,
-  Zap,
-} from 'lucide-react';
+import { Check, Droplet, Sparkles, Terminal, Users, Zap } from 'lucide-react';
 import { toast } from 'sonner';
 
 import { useSession } from '@/core/auth/client';
@@ -56,27 +45,21 @@ export function Pricing({ title }: { title?: string } = {}) {
   );
 
   const starterFeatures = [
-    { icon: Folder, label: m['landing.pricing.feature_1_project']() },
-    { icon: Sparkles, label: m['landing.pricing.feature_5k_credits']() },
-    { icon: Mail, label: m['landing.pricing.feature_email_support']() },
+    { icon: Sparkles, label: m['landing.pricing.pl_500_credits']() },
+    { icon: Zap, label: m['landing.pricing.pl_flux_schnell']() },
+    { icon: Users, label: m['landing.pricing.pl_community_support']() },
   ];
   const proFeatures = [
-    { icon: Folders, label: m['landing.pricing.feature_unlimited_projects']() },
-    { icon: Sparkles, label: m['landing.pricing.feature_50k_credits']() },
-    { icon: Zap, label: m['landing.pricing.feature_priority_support']() },
-    { icon: Terminal, label: m['landing.pricing.feature_api_access']() },
+    { icon: Sparkles, label: m['landing.pricing.pl_2000_credits']() },
+    { icon: Zap, label: m['landing.pricing.pl_flux_dev']() },
+    { icon: Terminal, label: m['landing.pricing.pl_priority_queue']() },
+    { icon: Droplet, label: m['landing.pricing.pl_no_watermark']() },
   ];
   const enterpriseFeatures = [
-    { icon: Check, label: m['landing.pricing.feature_everything_pro']() },
-    {
-      icon: InfinityIcon,
-      label: m['landing.pricing.feature_unlimited_credits'](),
-    },
-    {
-      icon: Headphones,
-      label: m['landing.pricing.feature_dedicated_support'](),
-    },
-    { icon: Puzzle, label: m['landing.pricing.feature_custom_integrations']() },
+    { icon: Check, label: m['landing.pricing.pl_everything_pro']() },
+    { icon: Sparkles, label: m['landing.pricing.pl_5000_credits']() },
+    { icon: Check, label: m['landing.pricing.pl_commercial_license']() },
+    { icon: Terminal, label: m['landing.pricing.pl_api_access']() },
   ];
 
   const groups: PricingGroup[] = [
@@ -94,7 +77,7 @@ export function Pricing({ title }: { title?: string } = {}) {
           productId: 'starter_monthly',
           priceInCents: 900,
           currency: 'usd',
-          credits: 5000,
+          credits: 500,
           plan: { name: 'Starter', interval: 'month', intervalCount: 1 },
         },
         {
@@ -109,7 +92,7 @@ export function Pricing({ title }: { title?: string } = {}) {
           productId: 'pro_monthly',
           priceInCents: 2900,
           currency: 'usd',
-          credits: 50000,
+          credits: 2000,
           plan: { name: 'Pro', interval: 'month', intervalCount: 1 },
         },
         {
@@ -122,7 +105,7 @@ export function Pricing({ title }: { title?: string } = {}) {
           productId: 'enterprise_monthly',
           priceInCents: 9900,
           currency: 'usd',
-          credits: 500000,
+          credits: 5000,
           plan: { name: 'Enterprise', interval: 'month', intervalCount: 1 },
         },
       ],
@@ -142,7 +125,7 @@ export function Pricing({ title }: { title?: string } = {}) {
           productId: 'starter_yearly',
           priceInCents: 8600,
           currency: 'usd',
-          credits: 60000,
+          credits: 6000,
           plan: { name: 'Starter', interval: 'year', intervalCount: 1 },
         },
         {
@@ -158,7 +141,7 @@ export function Pricing({ title }: { title?: string } = {}) {
           productId: 'pro_yearly',
           priceInCents: 27800,
           currency: 'usd',
-          credits: 600000,
+          credits: 24000,
           plan: { name: 'Pro', interval: 'year', intervalCount: 1 },
         },
         {
@@ -172,7 +155,7 @@ export function Pricing({ title }: { title?: string } = {}) {
           productId: 'enterprise_yearly',
           priceInCents: 95000,
           currency: 'usd',
-          credits: 6000000,
+          credits: 60000,
           plan: { name: 'Enterprise', interval: 'year', intervalCount: 1 },
         },
       ],
@@ -190,7 +173,7 @@ export function Pricing({ title }: { title?: string } = {}) {
           productId: 'starter_lifetime',
           priceInCents: 14900,
           currency: 'usd',
-          credits: 100000,
+          credits: 12000,
           buttonText: m['landing.pricing.buy_lifetime'](),
         },
         {
@@ -204,7 +187,7 @@ export function Pricing({ title }: { title?: string } = {}) {
           productId: 'pro_lifetime',
           priceInCents: 49900,
           currency: 'usd',
-          credits: 1000000,
+          credits: 48000,
           buttonText: m['landing.pricing.buy_lifetime'](),
         },
         {
@@ -216,7 +199,7 @@ export function Pricing({ title }: { title?: string } = {}) {
           productId: 'enterprise_lifetime',
           priceInCents: 199900,
           currency: 'usd',
-          credits: 10000000,
+          credits: 120000,
           buttonText: m['landing.pricing.buy_lifetime'](),
         },
       ],

@@ -1,10 +1,10 @@
 import {
-  Coins,
-  CreditCard,
-  FileText,
-  Globe,
+  Gift,
+  Palette,
   ShieldCheck,
-  Users,
+  Sparkles,
+  Target,
+  Zap,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -13,12 +13,12 @@ import { m } from '@/paraglide/messages.js';
 
 export function Features() {
   const features: { key: string; icon: LucideIcon }[] = [
-    { key: 'auth', icon: ShieldCheck },
-    { key: 'payment', icon: CreditCard },
-    { key: 'rbac', icon: Users },
-    { key: 'i18n', icon: Globe },
-    { key: 'cms', icon: FileText },
-    { key: 'credits', icon: Coins },
+    { key: 'free', icon: Gift },
+    { key: 'quality', icon: Sparkles },
+    { key: 'prompts', icon: Target },
+    { key: 'fast', icon: Zap },
+    { key: 'styles', icon: Palette },
+    { key: 'private', icon: ShieldCheck },
   ];
 
   return (
